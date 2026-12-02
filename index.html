@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeArena | Coding Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h1>Code<span>Arena</span></h1>
+        <p>Test Your Coding Skills</p>
+    </header>
+
+    <main class="container">
+        <section id="name-screen" class="screen">
+    <h2>Welcome to CodeArena!</h2>
+    <p>Enter your name to continue</p>
+
+    <input
+        type="text"
+        id="player-name"
+        placeholder="Enter Your Name"
+        maxlength="30"
+    >
+
+    <br><br>
+
+    <button onclick="startApp()">Start Learning</button>
+</section>
+
+        <section id="home-screen" class="screen hidden">
+            <h2>Welcome to CodeArena</h2>
+            <div class="welcome-banner">
+    <h1>Level Up Your Coding Skills 🚀</h1>
+    <p>Practice. Compete. Improve.</p>
+    <p>Choose your language and start your coding journey!</p>
+</div>
+            <p>Choose your programming language and start learning.</p>
+
+            <div class="language-grid">
+                <button class="language-card" onclick="selectLanguage('C')">
+                    <h3>💻 C Language</h3>
+                    <p>Practice C programming</p>
+                </button>
+
+                <button class="language-card" onclick="selectLanguage('Python')">
+                    <h3>🐍 Python</h3>
+                    <p>Practice Python programming</p>
+                </button>
+
+                <button class="language-card" onclick="selectLanguage('Java')">
+                    <h3>☕ Java</h3>
+                    <p>Practice Java programming</p>
+                </button>
+            </div>
+            <div class="result-buttons">
+    <button onclick="showLeaderboard()">🏆 Leaderboard</button>
+    <button onclick="showHistory()">Quiz History</button>
+</div>
+<div class="about-section">
+    <h2>About CodeArena</h2>
+    <p>
+        CodeArena is a coding quiz platform where students
+        can test their programming knowledge in C, Python
+        and Java.
+    </p>
+    <p>Practice. Compete. Improve. 🚀</p>
+</div>
+        </section>
+
+        <section id="level-screen" class="screen hidden">
+            <h2 id="selected-language">Select Difficulty</h2>
+            <p>Choose your quiz level</p>
+
+            <div class="level-grid">
+                <button onclick="startQuiz('Easy')">Easy</button>
+                <button onclick="startQuiz('Medium')">Medium</button>
+                <button onclick="startQuiz('Hard')">Hard</button>
+            </div>
+
+            <button class="back-btn" onclick="goHome()">Back</button>
+        </section>
+
+        <section id="quiz-screen" class="screen hidden">
+            <div class="quiz-header">
+                <span id="question-count">Question 1/10</span>
+                <span id="timer">Time: 10:00</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progress"></div>
+            </div>
+
+            <h2 id="question">Question will appear here</h2>
+
+            <div id="options" class="options"></div>
+
+            <div class="quiz-buttons">
+                <button id="prev-btn" onclick="previousQuestion()">Previous</button>
+                <button id="next-btn" onclick="nextQuestion()">Next</button>
+                <button id="submit-btn" onclick="submitQuiz()">Submit Quiz</button>
+            </div>
+        </section>
+<section id="result-screen" class="screen hidden">
+
+    <h2>Quiz Completed!</h2>
+
+    <h3 id="result-name">Welcome, Student!</h3>
+
+    <div class="result-score">
+        <p>Your Final Score</p>
+        <h1 id="final-score">0/10</h1>
+        <h2 id="percentage">0%</h2>
+    </div>
+
+    <div class="result-stats">
+        <div class="stat-card">
+            <h2 id="correct-count">0</h2>
+            <p>Correct</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="wrong-count">0</h2>
+            <p>Incorrect</p>
+        </div>
+
+        <div class="stat-card">
+            <h2 id="total-count">10</h2>
+            <p>Total</p>
+        </div>
+    </div>
+
+    <h3 id="result-message">Keep Learning!</h3>
+
+    <div id="answer-review"></div>
+
+    <div class="result-buttons">
+        <button onclick="retakeQuiz()">Retake Quiz</button>
+        <button onclick="goHome()">Back to Home</button>
+    </div>
+
+</section>
+<section id="leaderboard-screen" class="screen hidden">
+    <h2>🏆 Leaderboard</h2>
+    <p>Top Coding Performers</p>
+
+    <div id="leaderboard-list"></div>
+
+    <button onclick="goHome()">Back to Home</button>
+</section>
+
+<section id="history-screen" class="screen hidden">
+    <h2>Quiz History</h2>
+    <div id="history-list"></div>
+
+    <button onclick="goHome()">Back to Home</button>
+</section>
+    </main>
+    <footer class="site-footer">
+    <h3>💻 CodeArena</h3>
+    <p>Practice. Compete. Improve.</p>
+    <p>© 2026 CodeArena. All Rights Reserved.</p>
+</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
