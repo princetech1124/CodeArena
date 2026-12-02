@@ -405,3 +405,6 @@ function showHistory() {
             </div>
         `).join("") : "<p>No quiz history available!</p>";
 }
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("active");
+}
