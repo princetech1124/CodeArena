@@ -153,10 +153,15 @@ function showScreen(id) {
 }
 
 function selectLanguage(lang) {
+    if (!playerName) {
+        alert("Please enter your name first!");
+        showScreen("name-screen");
+        return;
+    }
+
     language = lang;
     document.getElementById("selected-language").textContent =
         lang + " - Select Difficulty";
-
     showScreen("level-screen");
 }
 
@@ -166,6 +171,19 @@ function goHome() {
 }
 
 function startQuiz(selectedLevel) {
+
+    if (!playerName) {
+        alert("Please enter your name first!");
+        showScreen("name-screen");
+        return;
+    }
+
+    if (!language) {
+        alert("Please select a language first!");
+        showScreen("language-screen");
+        return;
+    }
+
     level = selectedLevel;
     questions = questionBank[language][level];
 
@@ -407,4 +425,7 @@ function showHistory() {
 }
 function toggleMenu() {
     document.getElementById("sidebar").classList.toggle("active");
+}
+function changeName() {
+    showScreen("name-screen");
 }
